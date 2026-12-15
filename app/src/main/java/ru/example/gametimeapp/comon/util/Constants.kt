@@ -1,7 +1,7 @@
 package ru.example.gametimeapp.comon.util
 
 /**
- *
+ * константы
  * Дата создания: 10.12.2026
  *
  */

@@ -14,4 +14,8 @@ sealed interface Route {
 
     @Serializable
     data object Onboarding: Route
+    @Serializable
+    data object Landing: Route
+    @Serializable
+    data object CreateAccount
 }

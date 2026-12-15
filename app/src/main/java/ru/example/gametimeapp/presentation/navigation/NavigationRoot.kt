@@ -7,7 +7,8 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import ru.example.gametimeapp.presentation.onboarding.OnboardingScreen
+import ru.example.gametimeapp.presentation.landing.LandingRoot
+import ru.example.gametimeapp.presentation.onboarding.OnboardingRoot
 import ru.example.gametimeapp.presentation.splash.SplashRoot
 
 /**
@@ -37,7 +38,18 @@ fun NavigationRoot() {
             )
         }
         composable<Route.Onboarding> {
-            OnboardingScreen()
+            OnboardingRoot(
+                onSaveOnboardingState = {
+                    navController.navigate(Route.CreateAccount) {
+                        popUpTo(Route.Onboarding){
+                            inclusive = true
+                        }
+                    }
+                }
+            )
+        }
+        composable<Route.Landing> {
+            LandingRoot()
         }
     }
 }
